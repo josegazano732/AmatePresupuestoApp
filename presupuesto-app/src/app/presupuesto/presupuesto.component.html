@@ -1,0 +1,38 @@
+<div class="presupuesto-container">
+	<h2>Generar Presupuesto</h2>
+	<button (click)="agregarLinea()">Agregar producto</button>
+	<table>
+		<thead>
+			<tr>
+				<th>Producto</th>
+				<th>Tipo Unidad</th>
+				<th>Cantidad</th>
+				<th>Precio</th>
+				<th>Subtotal</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+					<tr *ngFor="let linea of lineas; let i = index">
+										<td style="position:relative; min-width:400px; z-index:2147483647; background:#fff;">
+											<input type="text" [(ngModel)]="filtros[i].busqueda" (focus)="filtros[i].mostrarLista=true" (input)="filtros[i].mostrarLista=true" placeholder="Buscar producto..." class="input-small" autocomplete="off">
+											<ul *ngIf="filtros[i].mostrarLista && filtrarProductos(i).length > 0" class="dropdown-list">
+												<li *ngFor="let prod of filtrarProductos(i)" (mousedown)="seleccionarProducto(i, prod)">{{ prod.descripcion }}</li>
+											</ul>
+										</td>
+						<td>{{ linea.producto.tipoUnidad }}</td>
+						<td><input type="number" min="1" [(ngModel)]="linea.cantidad" class="input-small"></td>
+						<td><input type="number" min="0" [(ngModel)]="linea.precio" class="input-small"></td>
+						<td>{{ linea.cantidad * linea.precio | currency:'ARS':'symbol':'1.0-0' }}</td>
+						<td><button (click)="eliminarLinea(i)">Eliminar</button></td>
+					</tr>
+			<tr *ngIf="lineas.length === 0">
+				<td colspan="6" style="text-align:center; color: #888;">Agrega productos para comenzar el presupuesto</td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="total" *ngIf="lineas.length > 0">
+		<strong>Total: {{ totalPresupuesto | currency:'ARS':'symbol':'1.0-0' }}</strong>
+		<button class="btn-add" style="margin-left: 16px;" (click)="exportarPDF()">Exportar a PDF</button>
+	</div>
+</div>
